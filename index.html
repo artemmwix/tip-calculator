@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tip Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="calculator">
+    <header class="calculator-header">
+      <h1>Tip Calculator</h1>
+    </header>
+
+    <section class="inputs" aria-label="Bill and tip inputs">
+      <div class="input-group">
+        <label for="bill-amount">Bill amount</label>
+        <input
+          type="number"
+          id="bill-amount"
+          min="0"
+          step="0.01"
+          placeholder="0.00"
+          inputmode="decimal"
+          autocomplete="off"
+        >
+      </div>
+
+      <div class="input-group">
+        <span class="label">Tip percentage</span>
+        <div class="tip-buttons" role="group" aria-label="Tip percentage options">
+          <button type="button" class="tip-btn" data-tip="10">10%</button>
+          <button type="button" class="tip-btn" data-tip="15">15%</button>
+          <button type="button" class="tip-btn" data-tip="20">20%</button>
+          <button type="button" class="tip-btn" data-tip="25">25%</button>
+        </div>
+        <div class="tip-custom">
+          <input
+            type="number"
+            id="tip-custom"
+            min="0"
+            max="100"
+            step="0.1"
+            placeholder="Custom %"
+            inputmode="decimal"
+            autocomplete="off"
+          >
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="num-people">Number of people</label>
+        <input
+          type="number"
+          id="num-people"
+          min="1"
+          step="1"
+          placeholder="1"
+          inputmode="numeric"
+          autocomplete="off"
+        >
+      </div>
+    </section>
+
+    <section class="outputs" aria-label="Calculation results">
+      <div class="output-row">
+        <span class="output-label">Tip amount</span>
+        <output id="tip-amount" for="bill-amount tip-custom num-people">—</output>
+      </div>
+      <div class="output-row">
+        <span class="output-label">Total amount</span>
+        <output id="total-amount" for="bill-amount tip-custom num-people">—</output>
+      </div>
+      <div class="output-row output-row-highlight">
+        <span class="output-label">Per person</span>
+        <output id="per-person" for="bill-amount tip-custom num-people">—</output>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
